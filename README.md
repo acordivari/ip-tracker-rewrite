@@ -1,5 +1,7 @@
 # IP Tracker
 
+**Live site:** https://ip-tracker.acordivari.workers.dev
+
 A tiny single-page app that shows the geolocation metadata attached to your
 public IP address — city, region, country, coordinates, and ISP — alongside a
 short, educational write-up on how IP addresses are used to track you online.
@@ -105,6 +107,7 @@ After that it deploys automatically: the
 every push to `master`. It needs two repository secrets — `CLOUDFLARE_API_TOKEN`
 (a token with the *Edit Cloudflare Workers* template) and `CLOUDFLARE_ACCOUNT_ID`.
 
-> **Note:** this replaces the previous GitHub Pages deploy, so the site's URL
-> changes from `acordivari.github.io/ip-tracker-rewrite/` to the Worker's
-> `*.workers.dev` address (or a custom domain, if you attach one).
+The `CLOUDFLARE_ACCOUNT_ID` for this project is `374a92f64fd8092bb31a1141aa4e6f57`
+(an account identifier, not a credential — the API token is the secret).
+
+This replaced an earlier GitHub Pages deploy, which has been turned off.

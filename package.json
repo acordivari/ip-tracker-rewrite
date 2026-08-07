@@ -16,7 +16,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/acordivari/ip-tracker.git"
+    "url": "git+https://github.com/acordivari/ip-tracker-rewrite.git"
   },
   "author": "Andrew Cordivari",
   "license": "ISC",
