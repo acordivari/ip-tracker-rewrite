@@ -6,7 +6,13 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "worker:dev": "npm run build && ./scripts/with-node22.sh wrangler dev",
+    "deploy": "npm run build && ./scripts/with-node22.sh wrangler deploy",
+    "cf": "./scripts/with-node22.sh wrangler"
+  },
+  "engines": {
+    "node": ">=22"
   },
   "repository": {
     "type": "git",
@@ -15,6 +21,7 @@
   "author": "Andrew Cordivari",
   "license": "ISC",
   "devDependencies": {
-    "vite": "^6.0.0"
+    "vite": "^6.0.0",
+    "wrangler": "^4.119.0"
   }
 }

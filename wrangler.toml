@@ -1,0 +1,26 @@
+"$schema" = "./node_modules/wrangler/config-schema.json"
+
+name = "ip-tracker"
+main = "worker/index.js"
+compatibility_date = "2026-08-06"
+
+# The Vite build output is served as static assets.
+#
+# run_worker_first is essential, not an optimisation knob. By default a request
+# matching a static asset is served straight from the asset server and the Worker
+# never runs — so a crawler fetching "/" would be invisible and the counter would
+# sit at zero forever. Running the Worker first is what makes detection possible;
+# it then hands off to env.ASSETS.fetch to serve the file.
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = true
+
+[[durable_objects.bindings]]
+name = "AGENT_COUNTER"
+class_name = "AgentCounter"
+
+# SQLite-backed storage is required for Durable Objects on the free plan.
+[exports.AgentCounter]
+type = "durable-object"
+storage = "sqlite"

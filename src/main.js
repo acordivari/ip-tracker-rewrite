@@ -1,4 +1,6 @@
 import './style.css';
+import { escapeHtml } from './escape.js';
+import { startCrawlerPanel } from './crawlers.js';
 
 // There is no browser API that returns your *public* IP address, so we make a
 // single request to a geolocation service that echoes back the IP it sees,
@@ -71,13 +73,6 @@ function renderCard(data) {
     </dl>`;
 }
 
-// User-controlled data goes into innerHTML, so escape it.
-function escapeHtml(str) {
-  const div = document.createElement('div');
-  div.textContent = str;
-  return div.innerHTML;
-}
-
 // Modal wiring using the native <dialog> element.
 const modal = document.querySelector('#info-modal');
 document
@@ -88,3 +83,4 @@ document
   .addEventListener('click', () => modal.close());
 
 lookup();
+startCrawlerPanel();
